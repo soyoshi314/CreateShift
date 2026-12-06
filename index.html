@@ -1174,7 +1174,7 @@
             PRE_HOLIDAYS: [], // 指定した日は、「祝前」とついて、「data-pre-holidays」属性が付与されている店舗に強制表示します
             HOLIDAYS: [], // 指定した日は、「祝」とついて、「data-holidays」属性が付与されている店舗に強制表示します
             EXTRA_DATES: [], // 指定した日は、「data-extra」属性が付与されている店舗に強制表示します
-            HIDDEN_DATES: [1,2,3,4,5,6,7,8,9.10],
+            HIDDEN_DATES: [1,2,3,4,5,6,7,8,9,10], // 指定した当月の日は、曜日・祝日・追加日程などの設定に関係なく必ず非表示にします
             // 翌月分
             EXTRA_NEXT_MONTH: {
                        days: [], // 翌月の対象期間。全店舗で、この中から曜日（data-days）に合う日だけ表示します
@@ -1183,6 +1183,15 @@
                     preHolidays: []    // 「data-pre-holidays」属性の店舗に強制表示します
                             }
         };
+
+        // HIDDEN_DATES を整数のセットに正規化（「9.10」のような打ち間違いは警告）
+        const HIDDEN_DATE_SET = new Set(
+            (CONFIG.HIDDEN_DATES || []).map(Number).filter(d => {
+                if (Number.isInteger(d)) return true;
+                console.warn(`HIDDEN_DATES に不正な値があります: ${d}（カンマ区切りで整数を指定してください）`);
+                return false;
+            })
+        );
 
         const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbybJCArJ85QOs6VnUnuX78_6NFmsRVoMvXG5034Wkj4hmhwHUxIol2GXHNKe5Sx3HNP/exec';
         const STORAGE_KEY = `shiftAppData_${CONFIG.YEAR}_${CONFIG.MONTH}V1`;
@@ -1212,6 +1221,15 @@
                 DOM.notification.classList.toggle('error', isError);
                 DOM.notification.classList.add('show');
                 setTimeout(() => DOM.notification.classList.remove('show'), 4000);
+            },
+
+            /**
+             * HIDDEN_DATES に含まれる当月の日かどうか（どの設定よりも優先）
+             * "10" のような文字列指定も受け付けます
+             */
+            isHiddenDate(day, month = CONFIG.MONTH) {
+                if (month !== CONFIG.MONTH) return false;
+                return HIDDEN_DATE_SET.has(Number(day));
             },
 
             getDaysInMonth() {
@@ -1350,6 +1368,7 @@
 
                 const seen = new Set();
                 return dates.filter(({ month, day }) => {
+                    if (Utils.isHiddenDate(day, month)) return false; // 非表示日は強制表示より優先
                     const key = `${month}-${day}`;
                     if (seen.has(key)) return false;
                     seen.add(key);
@@ -1361,7 +1380,7 @@
                 const daysFound = new Set();
 
                 for (let d = 1; d <= daysInMonth; d++) {
-                    if (CONFIG.HIDDEN_DATES.includes(d)) continue;
+                    if (Utils.isHiddenDate(d)) continue;
                     const dateObj = new Date(CONFIG.YEAR, CONFIG.MONTH - 1, d);
                     const dayIdx = dateObj.getDay();
                     if (allowedDays.includes(dayIdx) || extraDates.some(e => e.month === CONFIG.MONTH && e.day === d)) {
@@ -1397,7 +1416,7 @@
                 let html = '';
 
                 for (let d = 1; d <= daysInMonth; d++) {
-                    if (CONFIG.HIDDEN_DATES.includes(d)) continue;       // 日付で判定
+                    if (Utils.isHiddenDate(d)) continue;       // 日付で判定（最優先）
                     const dateObj = new Date(CONFIG.YEAR, CONFIG.MONTH - 1, d);
                     const dayIdx = dateObj.getDay();
 
