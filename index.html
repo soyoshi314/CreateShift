@@ -1126,7 +1126,7 @@
                         <div class="generated-area"></div>
                     </div>
 
-                    <div class="shift-block" data-days="0,3">
+                    <div class="shift-block" data-days="3">
                         <span class="block-title" id="section-4-9">【新小岩】</span>
                         <div class="block-description">
                             ◎庄や新小岩南口<br>
@@ -1288,7 +1288,7 @@
                     const extraDates = this.getExtraDates(block, allowedDays, skip);
                     const optionType = block.getAttribute('data-option');
 
-                    const batchButtons = this.createBatchButtons(daysInMonth, allowedDays, extraDates);
+                    const batchButtons = this.createBatchButtons();
                     const dateLines = this.createDateLines(daysInMonth, allowedDays, extraDates, optionType, skip);
 
                     block.querySelector('.generated-area').innerHTML = batchButtons + dateLines;
@@ -1376,32 +1376,12 @@
                 });
             },
 
-            createBatchButtons(daysInMonth, allowedDays, extraDates) {
-                const daysFound = new Set();
-
-                for (let d = 1; d <= daysInMonth; d++) {
-                    if (Utils.isHiddenDate(d)) continue;
-                    const dateObj = new Date(CONFIG.YEAR, CONFIG.MONTH - 1, d);
-                    const dayIdx = dateObj.getDay();
-                    if (allowedDays.includes(dayIdx) || extraDates.some(e => e.month === CONFIG.MONTH && e.day === d)) {
-                        daysFound.add(dayIdx);
-                    }
-                }
-
-                // 翌月分の曜日も一括ボタンに含める
-                extraDates
-                    .filter(e => e.month !== CONFIG.MONTH)
-                    .forEach(({ month, day }) => {
-                        const dateObj = new Date(CONFIG.YEAR, month - 1, day);
-                        daysFound.add(dateObj.getDay());
-                    });
-
+            // 曜日一括ボタン：全店舗共通で月〜日をすべて表示
+            createBatchButtons() {
                 let html = '<div class="batch-select-container">';
                 [1, 2, 3, 4, 5, 6, 0].forEach(dIdx => {
-                    if (daysFound.has(dIdx)) {
-                        const dayChar = Utils.getDayLabel(dIdx);
-                        html += `<button class="batch-select-btn" data-day="${dayChar}">${dayChar}一括</button>`;
-                    }
+                    const dayChar = Utils.getDayLabel(dIdx);
+                    html += `<button class="batch-select-btn" data-day="${dayChar}">${dayChar}一括</button>`;
                 });
                 html += '</div>';
 
