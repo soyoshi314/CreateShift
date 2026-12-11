@@ -973,7 +973,7 @@
                     <div class="shift-block" data-days="0,1,2,3,4,5,6" data-holidays data-pre-holidays data-extra data-extra-next>
                         <span class="block-title" id="section-3-3">【荻窪＋国立】</span>
                         <div class="block-description">
-                            <span class="note-red">☆基本いつでも入れますので、ご連絡ください！☆</span><br>
+                            <span class="note-red">☆基本いつでも入れます☆</span><br>
                             ◎とりいちず荻窪
                             ◎庄や国立
                         </div>
@@ -1033,7 +1033,7 @@
                     <div class="shift-block" data-days="5,6" data-holidays data-pre-holidays>
                         <span class="block-title" id="section-3-8">【横浜関内】</span>
                         <div class="block-description">
-                            <span class="note-red">☆基本いつでも入れますので、ご連絡ください！☆</span><br>
+                            <span class="note-red">☆基本いつでも入れますので、希望の際はコメント欄にお書きください☆</span><br>
                             <span class="note-red">⚠️弊社からのマージン0円(紹介者の取り分の10%のみ)</span><br>
                             ・うし極<br>
                             ◎トントス<br>
@@ -1139,8 +1139,8 @@
                 <div id="page-bottom-anchor"></div>
 
                 <div class="input-group">
-                    <label for="commentBox">コメント欄（自由にご記載ください）</label>
-                    <textarea id="commentBox" rows="4" placeholder="シフトに関する希望や連絡事項があればこちらにご記載ください"></textarea>
+                    <label for="commentBox">コメント欄（自由にお書きください）</label>
+                    <textarea id="commentBox" rows="4" placeholder="シフトの希望や連絡事項は、こちらにお書きください"></textarea>
                 </div>
 
                 <div class="button-container">
@@ -1171,16 +1171,16 @@
             YEAR: 2027,
             MONTH: 1,
             DEADLINE: '2026-12-31T11:59:59+09:00',
-            PRE_HOLIDAYS: [10], // 指定した日は、「祝前」とついて、「data-pre-holidays」属性が付与されている店舗に強制表示します
-            HOLIDAYS: [11], // 指定した日は、「祝」とついて、「data-holidays」属性が付与されている店舗に強制表示します
-            EXTRA_DATES: [], // 指定した日は、「data-extra」属性が付与されている店舗に強制表示します
-            HIDDEN_DATES: [1,2,3,4,5,6,7,8,9,10], // 指定した当月の日は、曜日・祝日・追加日程などの設定に関係なく必ず非表示にします
+            PRE_HOLIDAYS: [10], // 「祝前日」を指定
+            HOLIDAYS: [11], // 「祝日」を指定
+            EXTRA_DATES: [], // 指定した日は、「data-extra」属性が付与されている店舗に強制表示
+            HIDDEN_DATES: [1,2,3,4,5,6,7,8,9,10], // 指定した日は、曜日・祝日・追加日程などの設定に関係なく必ず非表示
             // 翌月分
             EXTRA_NEXT_MONTH: {
-                       days: [], // 翌月の対象期間。全店舗で、曜日（data-days）に合う日だけ表示します
-                       holidays: [],      // 1/1〜1/3を「祝」表示にしたい場合。「data-holidays」属性の店舗に強制表示します
-                       preHolidays: [],    // 「data-pre-holidays」属性の店舗に強制表示します
-                       extraDates: []    // 指定した日は、「data-extra-next」属性が付与されている店舗に強制表示します（当月の EXTRA_DATES とは別指定）
+                       days: [], // 翌月に表示したい日を指定
+                       preHolidays: [],    // 翌月の「祝前日」を指定
+                       holidays: [],      // 翌月の「祝日」を指定
+                       extraDates: []    // 翌月の指定した日は、「data-extra-next」属性が付与されている店舗に強制表示
                             }
         };
 
