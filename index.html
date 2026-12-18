@@ -934,7 +934,7 @@
                         <div class="generated-area"></div>
                     </div>
 
-                    <div class="shift-block" data-days="3,5,6" data-holidays data-pre-holidays>
+                    <div class="shift-block" data-days="3,5,6" data-holidays data-pre-holidays data-option="kamata">
                         <span class="block-title" id="section-2-8">【大井町】</span>
                         <div class="block-description">
                             ・大井町バル横丁
@@ -1430,6 +1430,10 @@
                 else if (optionType === 'kunitachi') {
                     optionHtml = '<span class="secondary-option disabled">国立も追加</span>';
                 }
+                else if (optionType === 'kamata') {
+                    optionHtml = '<span class="secondary-option disabled">蒲田Bも追加</span>';
+                }
+
 
                 return `
                     <div class="shift-line" data-date="${day}" data-month="${month}">
